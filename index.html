@@ -188,21 +188,6 @@ button, input, textarea { font: inherit; color: inherit; }
 .stage .win-back { position: absolute; z-index: 1; width: 56%; left: -8%; top: -13%; opacity: .55; transform: translateZ(-160px) translateY(var(--py, 0px)); }
 .stage .phone { position: absolute; z-index: 3; width: 22%; right: -3%; bottom: -12%; transform: translateZ(90px) translateY(calc(var(--py, 0px) * -1)); }
 
-/* Bandeau */
-.marquee {
-  margin-top: clamp(112px, 13vw, 176px); padding: 26px 0; overflow: hidden;
-  border-block: 1px solid var(--line);
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
-}
-.marquee-track { display: flex; width: max-content; animation: slide 44s linear infinite; }
-.marquee-track span {
-  display: flex; align-items: center; gap: 56px; padding-right: 56px; white-space: nowrap;
-  font-family: var(--serif); font-style: italic; font-size: clamp(1.75rem, 1.2rem + 2vw, 2.75rem); line-height: 1.2; color: var(--muted);
-}
-.marquee-track span::after { content: "✦"; font-style: normal; font-size: .45em; color: var(--accent); }
-@keyframes slide { to { transform: translateX(-50%); } }
-
 /* ===== Sections ===== */
 .section { padding-block: clamp(72px, 10vw, 136px); }
 .sec-head { display: grid; grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 20px 40px; margin-bottom: clamp(48px, 7vw, 96px); }
@@ -325,16 +310,10 @@ textarea.input { min-height: 150px; resize: vertical; }
 .form-status.err { color: var(--err); }
 
 /* Pied de page */
-.footer { position: relative; overflow: hidden; padding-top: clamp(56px, 7vw, 88px); border-top: 1px solid var(--line); }
+.footer { position: relative; overflow: hidden; padding-block: clamp(40px, 5vw, 56px); border-top: 1px solid var(--line); }
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; color: var(--faint); font-size: .875rem; }
 .foot-row a { color: var(--muted); transition: color .2s; }
 .foot-row a:hover { color: var(--text); }
-.giant {
-  margin-top: clamp(40px, 6vw, 72px); margin-bottom: -.14em; text-align: center; white-space: nowrap; user-select: none;
-  font-size: clamp(3.5rem, 16vw, 15rem); font-weight: 600; line-height: .9; letter-spacing: -.065em;
-  background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,0) 82%);
-  -webkit-background-clip: text; background-clip: text; color: transparent;
-}
 
 /* ===== Apparitions ===== */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--rd, 0s); }
@@ -401,7 +380,6 @@ textarea.input { min-height: 150px; resize: vertical; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   .js [data-reveal] { opacity: 1; transform: none; }
-  .marquee-track { animation: none; }
   .stage { transform: none; }
 }
 </style>
@@ -434,21 +412,20 @@ textarea.input { min-height: 150px; resize: vertical; }
 <main id="main">
   <section class="hero" id="top">
     <div class="container">
-      <p class="status fade" style="--d:.05s"><i aria-hidden="true"></i>Disponible pour de nouveaux projets</p>
       <h1 class="h1">
         <span class="line"><span>Des sites et des outils</span></span>
         <span class="line"><span>qui font <em>gagner du temps.</em></span></span>
       </h1>
       <div class="hero-row">
         <div class="fade" style="--d:.35s">
-          <p class="lead">Moi, c'est <b>Clément</b>. Je conçois des sites rapides, des outils web sur mesure et des espaces Notion pour les indépendants et les petites entreprises, avec l'IA comme accélérateur.</p>
+          <p class="lead">Moi, c'est <b>Clément</b>. Je conçois des sites rapides, des outils web sur mesure et des espaces Notion pour les indépendants et les petites entreprises.</p>
           <div class="actions">
             <a href="#projets" class="btn btn-primary">Voir les projets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a href="#contact" class="btn btn-ghost">Parlons de votre projet</a>
           </div>
         </div>
         <div class="recent fade" style="--d:.5s">
-          <span class="label">Projets récents</span>
+          <span class="label">Mes projets</span>
           <a href="#p-qg"><span class="num">01</span>Mon QG<span class="arr" aria-hidden="true">→</span></a>
           <a href="#p-frigo"><span class="num">02</span>Frigo malin<span class="arr" aria-hidden="true">→</span></a>
           <a href="#p-locked"><span class="num">03</span>Locked In<span class="arr" aria-hidden="true">→</span></a>
@@ -462,20 +439,14 @@ textarea.input { min-height: 150px; resize: vertical; }
         </div>
       </div>
     </div>
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Sites vitrines</span><span>Outils sur mesure</span><span>Espaces Notion</span><span>Boutiques Shopify</span><span>Pensé pour le téléphone</span><span>Accéléré par l'IA</span>
-        <span>Sites vitrines</span><span>Outils sur mesure</span><span>Espaces Notion</span><span>Boutiques Shopify</span><span>Pensé pour le téléphone</span><span>Accéléré par l'IA</span>
-      </div>
-    </div>
   </section>
 
   <section class="section" id="projets">
     <div class="container">
       <div class="sec-head">
-        <p class="label" data-reveal><b>01</b> — Projets</p>
+        <p class="label" data-reveal>Projets</p>
         <div data-reveal>
-          <h2 class="h2">Des outils qui <em>servent vraiment.</em></h2>
+          <h2 class="h2">Des outils que <em>j'utilise chaque jour.</em></h2>
           <p class="lead">Je les ai conçus pour mon propre quotidien. Les captures montrent des données d'exemple.</p>
         </div>
       </div>
@@ -539,7 +510,7 @@ textarea.input { min-height: 150px; resize: vertical; }
       </div>
 
       <div class="next" data-reveal>
-        <p class="h3">Le prochain projet, <em>c'est peut-être le vôtre.</em></p>
+        <p class="h3">Une tâche vous fait perdre du temps ? <em>On regarde ça ensemble.</em></p>
         <a href="#contact" class="btn btn-primary">Me parler de votre projet <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
     </div>
@@ -548,7 +519,7 @@ textarea.input { min-height: 150px; resize: vertical; }
   <section class="section" id="services">
     <div class="container">
       <div class="sec-head">
-        <p class="label" data-reveal><b>02</b> — Services</p>
+        <p class="label" data-reveal>Services</p>
         <div data-reveal>
           <h2 class="h2">Ce que je peux <em>faire pour vous.</em></h2>
         </div>
@@ -589,7 +560,7 @@ textarea.input { min-height: 150px; resize: vertical; }
   <section class="section" id="methode">
     <div class="container">
       <div class="sec-head">
-        <p class="label" data-reveal><b>03</b> — Méthode</p>
+        <p class="label" data-reveal>Méthode</p>
         <div data-reveal>
           <h2 class="h2">Simple, du premier message <em>à la mise en ligne.</em></h2>
         </div>
@@ -606,7 +577,7 @@ textarea.input { min-height: 150px; resize: vertical; }
   <section class="section contact" id="contact">
     <div class="container contact-grid">
       <div data-reveal>
-        <p class="label"><b>04</b> — Contact</p>
+        <p class="label">Contact</p>
         <h2 class="h2">Un projet en tête&nbsp;?<br><em>Parlons-en.</em></h2>
         <p class="lead">Site, outil, espace Notion ou boutique&nbsp;: décrivez votre idée en quelques lignes. Je vous réponds vite.</p>
         <div class="contact-links">
@@ -640,10 +611,8 @@ textarea.input { min-height: 150px; resize: vertical; }
 <footer class="footer">
   <div class="container foot-row">
     <span>© <span id="year">2026</span> Clément</span>
-    <span>Fait main, avec un peu d'IA</span>
     <a href="#top">Haut de page ↑</a>
   </div>
-  <p class="giant" aria-hidden="true">clem·studio</p>
 </footer>
 
 <script>
