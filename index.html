@@ -255,6 +255,28 @@ button, input, textarea { font: inherit; color: inherit; }
 .price em { font-family: var(--serif); font-size: 1.875rem; line-height: 1.2; }
 .service > .price { color: var(--text); }
 
+/* Tarifs détaillés */
+.price-btn { width: 100%; flex-wrap: wrap; justify-content: space-between; padding: 14px 0 0; border: 0; border-top: 1px solid var(--line); background: none; color: var(--text); font: inherit; text-align: left; cursor: pointer; }
+.price-val { display: flex; align-items: baseline; gap: 8px; }
+.price-btn .see { font-size: .875rem; color: var(--accent); white-space: nowrap; }
+.price-btn:hover .see, .price-btn:focus-visible .see { text-decoration: underline; text-underline-offset: 3px; }
+.tarifs { position: fixed; inset: 0; margin: auto; height: fit-content; width: min(560px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 1px solid var(--line-2); border-radius: var(--r-lg); background: var(--bg-2); color: var(--text); }
+.tarifs::backdrop { background: rgba(0,0,0,.7); }
+.tarifs-in { padding: 28px; }
+body:has(.tarifs[open]) { overflow: hidden; }
+.tarifs-head { display: flex; justify-content: space-between; align-items: start; gap: 16px; margin-bottom: 8px; }
+.tarifs h3 { font-size: 1.5rem; font-weight: 600; letter-spacing: -.02em; }
+.tarifs-close { width: 36px; height: 36px; flex: none; border-radius: 50%; border: 1px solid var(--line-2); background: none; color: var(--muted); font-size: 1.25rem; cursor: pointer; }
+.tarifs-close:hover { color: var(--text); }
+.tarifs-intro { color: var(--muted); font-size: .9375rem; margin-bottom: 20px; }
+.tarifs h4 { margin: 20px 0 4px; font-size: .8125rem; font-weight: 500; text-transform: uppercase; letter-spacing: .08em; color: var(--faint); }
+.tarifs dl > div { display: flex; justify-content: space-between; gap: 16px; padding: 11px 0; border-bottom: 1px solid var(--line); }
+.tarifs dt { color: var(--text); }
+.tarifs dt small { display: block; color: var(--muted); font-size: .8125rem; margin-top: 2px; }
+.tarifs dd { margin: 0; white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.tarifs-note { margin-top: 18px; color: var(--faint); font-size: .8125rem; }
+.tarifs .btn { margin-top: 22px; width: 100%; justify-content: center; }
+
 /* Méthode */
 .steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; }
 .steps::before { content: ""; position: absolute; z-index: 1; top: 0; left: 0; right: 0; height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform 1.6s var(--ease) .3s; }
@@ -530,28 +552,28 @@ textarea.input { min-height: 150px; resize: vertical; }
           <h3>Site vitrine</h3>
           <p>Un site clair et rapide, beau sur téléphone, pour être trouvé et contacté.</p>
           <ul><li>Design sur mesure</li><li>Animations et responsive</li><li>Mise en ligne</li></ul>
-          <p class="price"><small>dès</small><b>200&nbsp;€</b></p>
+          <button type="button" class="price price-btn" data-plan="site" aria-haspopup="dialog"><span class="price-val"><small>dès</small><b>200&nbsp;€</b></span><span class="see">Voir les tarifs <span aria-hidden="true">→</span></span></button>
         </article>
         <article class="service" data-reveal>
           <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span>
           <h3>Outil sur mesure</h3>
           <p>Un calculateur, un formulaire, une mini-appli&nbsp;: la tâche qui vous fait perdre du temps, simplifiée.</p>
           <ul><li>Analyse de votre besoin</li><li>Outil web prêt à l'emploi</li><li>Prise en main</li></ul>
-          <p class="price"><em>sur devis</em></p>
+          <button type="button" class="price price-btn" data-plan="outil" aria-haspopup="dialog"><span class="price-val"><em>sur devis</em></span><span class="see">Voir les tarifs <span aria-hidden="true">→</span></span></button>
         </article>
         <article class="service" data-reveal>
           <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M13 16.5h7M16.5 13v7"/></svg></span>
           <h3>Espace Notion</h3>
           <p>Votre organisation clé en main&nbsp;: projets, clients, budget ou planning.</p>
           <ul><li>Analyse de vos besoins</li><li>Template personnalisé</li><li>Prise en main</li></ul>
-          <p class="price"><small>dès</small><b>60&nbsp;€</b></p>
+          <button type="button" class="price price-btn" data-plan="notion" aria-haspopup="dialog"><span class="price-val"><small>dès</small><b>60&nbsp;€</b></span><span class="see">Voir les tarifs <span aria-hidden="true">→</span></span></button>
         </article>
         <article class="service" data-reveal>
           <span class="svc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg></span>
           <h3>Boutique en ligne</h3>
           <p>Lancer votre boutique Shopify sans galère, avec des fiches qui donnent envie.</p>
           <ul><li>Création et thème</li><li>Fiches produits</li><li>Conseils de lancement</li></ul>
-          <p class="price"><small>dès</small><b>300&nbsp;€</b></p>
+          <button type="button" class="price price-btn" data-plan="boutique" aria-haspopup="dialog"><span class="price-val"><small>dès</small><b>300&nbsp;€</b></span><span class="see">Voir les tarifs <span aria-hidden="true">→</span></span></button>
         </article>
       </div>
     </div>
@@ -614,6 +636,16 @@ textarea.input { min-height: 150px; resize: vertical; }
     <a href="#top">Haut de page ↑</a>
   </div>
 </footer>
+
+<dialog class="tarifs" id="tarifs" aria-labelledby="tarifs-title">
+  <div class="tarifs-in">
+    <div class="tarifs-head"><h3 id="tarifs-title"></h3><button type="button" class="tarifs-close" aria-label="Fermer">×</button></div>
+    <p class="tarifs-intro"></p>
+    <div class="tarifs-body"></div>
+    <p class="tarifs-note"></p>
+    <a href="#contact" class="btn btn-primary tarifs-cta">Me demander un devis</a>
+  </div>
+</dialog>
 
 <script>
 (() => {
@@ -711,6 +743,51 @@ textarea.input { min-height: 150px; resize: vertical; }
 
   $('#year').textContent = new Date().getFullYear();
 })();
+
+  // Tarifs détaillés
+  const TARIFS = {
+    site: { t: 'Site vitrine', s: 'Site vitrine', i: 'Le prix dépend surtout du nombre de pages et des options.', g: [
+      ['Formules', [['Une page', 'Tout sur une seule page : présentation, services, contact', '200 €'], ['Site de 3 à 5 pages', 'Accueil, services, réalisations, avis, contact', '350 €'], ['Site de 6 à 10 pages', 'Pour présenter plusieurs activités en détail', '650 €']]],
+      ['Options', [['Langue en plus', 'Par langue, textes fournis', '+ 50 €'], ['Galerie de réalisations', 'Photos classées, agrandissables', '+ 50 €'], ['Formulaire de devis', 'Avec les questions de votre métier', '+ 40 €'], ['Refonte d’un site existant', 'Reprise de vos textes et photos', 'même tarif']]],
+      ['Après la mise en ligne', [['Suivi mensuel', 'Petites modifs de textes, photos, horaires', '15 € / mois']]]
+    ], n: 'Le nom de domaine (environ 10 à 15 € par an) reste à votre nom et à votre charge.' },
+    outil: { t: 'Outil sur mesure', s: 'Outil sur mesure', i: 'Chaque outil est différent : voici des ordres de prix pour vous repérer.', g: [
+      ['Exemples', [['Petit outil', 'Calculateur, simulateur de prix, formulaire intelligent', 'dès 150 €'], ['Mini-appli', 'Plusieurs écrans, données enregistrées', 'dès 400 €'], ['Automatisation', 'Une tâche répétitive faite à votre place', 'sur devis']]]
+    ], n: 'Après un premier échange par mail, je vous envoie un devis précis et gratuit.' },
+    notion: { t: 'Espace Notion', s: 'Espace Notion', i: 'Un espace prêt à l’emploi, adapté à votre façon de travailler.', g: [
+      ['Formules', [['Template simple', 'Un besoin : tâches, clients ou budget', '60 €'], ['Espace complet', 'Plusieurs bases reliées entre elles', '120 €']]],
+      ['Options', [['Prise en main', 'Une heure en visio pour tout vous montrer', '+ 30 €'], ['Import de vos données', 'Depuis Excel ou Google Sheets', '+ 20 €']]]
+    ], n: 'L’abonnement Notion, s’il en faut un, reste à votre charge.' },
+    boutique: { t: 'Boutique en ligne', s: 'Boutique en ligne', i: 'Le prix dépend surtout du nombre de produits à mettre en ligne.', g: [
+      ['Formules', [['Boutique jusqu’à 10 produits', 'Thème, pages légales, paiement, livraison', '300 €'], ['Boutique jusqu’à 30 produits', 'Avec collections et filtres', '450 €']]],
+      ['Options', [['Produits en plus', 'Par lot de 10 fiches', '+ 40 €'], ['Photos produits retouchées', 'Fond détouré, format uniforme, par lot de 10', '+ 30 €']]]
+    ], n: 'L’abonnement Shopify et ses frais de paiement restent à votre charge.' }
+  };
+  const dlg = document.getElementById('tarifs');
+  if (dlg && dlg.showModal) {
+    const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt) e.textContent = txt; return e; };
+    let current = null;
+    document.querySelectorAll('.price-btn').forEach(btn => btn.addEventListener('click', () => {
+      const d = TARIFS[btn.dataset.plan]; if (!d) return; current = d;
+      dlg.querySelector('#tarifs-title').textContent = d.t;
+      dlg.querySelector('.tarifs-intro').textContent = d.i;
+      dlg.querySelector('.tarifs-note').textContent = d.n;
+      const body = dlg.querySelector('.tarifs-body'); body.replaceChildren();
+      d.g.forEach(([title, rows]) => {
+        body.append(el('h4', '', title));
+        const dl = el('dl');
+        rows.forEach(([name, desc, price]) => { const row = el('div'); const dt = el('dt', '', name); dt.append(el('small', '', desc)); row.append(dt, el('dd', '', price)); dl.append(row); });
+        body.append(dl);
+      });
+      dlg.showModal();
+    }));
+    dlg.querySelector('.tarifs-close').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+    dlg.querySelector('.tarifs-cta').addEventListener('click', () => {
+      const r = current && document.querySelector('input[name="subject"][value="' + current.s + '"]'); if (r) r.checked = true;
+      dlg.close();
+    });
+  }
 </script>
 </body>
 </html>
