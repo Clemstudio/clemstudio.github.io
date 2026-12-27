@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 80" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" role="img" aria-labelledby="title desc">
   <title id="title">clem·studio</title>
-  <desc id="desc">Logo clem·studio : monogramme C dans un carré orange arrondi.</desc>
-  <rect width="320" height="80" rx="20" fill="#0c0c0e"/>
-  <rect x="8" y="8" width="64" height="64" rx="16" fill="#ff5a36"/>
-  <path d="M53 30a16 16 0 1 0 0 20" fill="none" stroke="#160904" stroke-width="7" stroke-linecap="round"/>
-  <text x="88" y="50" fill="#f2efe9" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="30" font-weight="600" letter-spacing="-1">clem<tspan fill="#ff5a36">·</tspan>studio</text>
+  <desc id="desc">Logo clem·studio : monogramme C orange, wordmark et signature Sites et outils sur mesure.</desc>
+  <rect width="300" height="96" rx="24" fill="#0c0c0e"/>
+  <rect x="16" y="16" width="64" height="64" rx="18" fill="#ff5a36"/>
+  <path d="M59 34a18 18 0 1 0 0 28" fill="none" stroke="#160904" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="96" y="46" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="30" letter-spacing="-1.2"><tspan font-weight="600" fill="#f2efe9">clem</tspan><tspan fill="#ff5a36">·</tspan><tspan font-weight="400" fill="#f2efe9">studio</tspan></text>
+  <text x="97" y="67" fill="#a8a49d" font-family="'Geist Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.5" letter-spacing="1.4">SITES · OUTILS SUR MESURE</text>
 </svg>
