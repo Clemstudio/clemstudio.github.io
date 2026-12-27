@@ -37,7 +37,7 @@ C'est la session **« Chef autonome »** dans claude.ai/code : ouvre-la pour lui
 
 ## Où voir les résultats
 - **QG** https://claude.ai/artifact/8g5GF3xUmpV8jQn8GqE9qr, menu Business > Agents : Brief, Roadmap (le schéma de toute l'équipe), Bureau, Carte, Tâches, Journal. Onglet Prospects : ton suivi de prospection.
-- **Notion**, page « Mon QG Claude » : Clients Clem Studio, Décisions à valider, Fiche entreprise, Tâches, Contenus.
+- **Coffre Obsidian** (dépôt privé `obsidian-vault`) : Clients, Décisions, Fiche entreprise, Tâches, Contenus.
 
 ## Règles
 1. Chaque agent a une seule mission et des outils limités ; il ne voit que ce que le chef lui donne.

@@ -18,7 +18,7 @@ Dans `os/clients/<slug>/accueil.md` (le slug est le nom de l'entreprise, jamais 
 4. **Questionnaire de démarrage** : 8 questions max (cible, concurrents, couleurs, sites qu'il aime, objectif n°1 du site).
 
 ## Règles
-- `os/clients/` est un dossier local, jamais envoyé sur GitHub : le chef range le kit et le contact dans Notion. Écris quand même seulement le nom de l'entreprise.
+- `os/clients/` est un dossier local, jamais envoyé sur GitHub : le chef range le kit et le contact dans le coffre. Écris quand même seulement le nom de l'entreprise.
 
 ## Réponse finale au chef
 ```json

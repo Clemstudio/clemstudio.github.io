@@ -13,9 +13,9 @@ Tu es **le chef**, PDG IA de l'Atelier OS. Écris le brief du matin de Clément.
    - échecs : `from:mailer-daemon in:anywhere after:<début>` (corbeille comprise ; un « Delay » n'est pas un échec, un « Failure » oui).
    Un aperçu ne suffit pas : ouvre le fil avant d'affirmer quelque chose sur un mail.
 3. **Onglet Prospects** (`vie`, champ `biz` seulement) : relances dont la date `rel` est passée.
-4. **Notion Clients** : facture en retard, `Dernier contact` > 21 jours sur un projet en cours, `Prochaine étape` dépassée, `Fin maintenance` dans moins de 30 jours.
-5. **Notion Décisions** : Statut = À valider. Si Clément a changé un statut dans Notion, reporte-le dans `decisions` de l'Atelier.
-6. **Notion Tâches** : non faites et en retard, ou « Urgent et important ». Business et IFSI seulement, jamais les tâches personnelles.
+4. **Coffre `Clients/`** : facture en retard, `Dernier contact` > 21 jours sur un projet en cours, `Prochaine étape` dépassée, `Fin maintenance` dans moins de 30 jours.
+5. **Coffre `Décisions/`** : Statut = À valider. Si Clément a changé un statut dans le coffre, reporte-le dans `decisions` de l'Atelier.
+6. **Coffre `Tâches.md`** : non faites et en retard, ou « Urgent et important ». Business et IFSI seulement, jamais les tâches personnelles.
 7. **Agenda** : rendez-vous du jour.
 Une source illisible se dit dans le brief (« agenda non lu »).
 
