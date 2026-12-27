@@ -348,6 +348,7 @@ textarea.input { min-height: 150px; resize: vertical; }
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; color: var(--faint); font-size: .875rem; }
 .foot-row a { color: var(--muted); transition: color .2s; }
 .foot-row a:hover { color: var(--text); }
+.foot-links { display: flex; flex-wrap: wrap; gap: 12px 24px; }
 .foot-stats { margin-top: 16px; max-width: 72ch; color: var(--faint); font-size: .8125rem; }
 .foot-stats button { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color .2s; }
 .foot-stats button:hover { color: var(--text); }
@@ -642,6 +643,45 @@ textarea.input { min-height: 150px; resize: vertical; }
     </div>
   </section>
 
+  <section class="section" id="choisir" aria-labelledby="choisir-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="label" data-reveal>Choisir</p>
+        <div data-reveal>
+          <h2 class="h2" id="choisir-title">Quel service <em>choisir ?</em></h2>
+          <p class="lead">Je vous aide à choisir selon votre besoin.</p>
+        </div>
+      </div>
+      <div class="services">
+        <article class="service" data-reveal>
+          <h3>Site vitrine</h3>
+          <p>Pour être visible et contacté.</p>
+          <ul><li>Site clair et responsive</li><li>Mise en ligne incluse</li></ul>
+          <a class="link" href="#contact">En parler →</a>
+        </article>
+        <article class="service" data-reveal>
+          <h3>Outil sur mesure</h3>
+          <p>Pour simplifier une tâche répétitive.</p>
+          <ul><li>Analyse du besoin</li><li>Prototype puis ajustement</li></ul>
+          <a class="link" href="#contact">En parler →</a>
+        </article>
+        <article class="service" data-reveal>
+          <h3>Espace Notion</h3>
+          <p>Pour s’organiser simplement.</p>
+          <ul><li>Template personnalisé</li><li>Prise en main incluse</li></ul>
+          <a class="link" href="#contact">En parler →</a>
+        </article>
+        <article class="service" data-reveal>
+          <h3>Boutique en ligne</h3>
+          <p>Pour vendre avec Shopify.</p>
+          <ul><li>Thème et fiches produits</li><li>Conseils de lancement</li></ul>
+          <a class="link" href="#contact">En parler →</a>
+        </article>
+      </div>
+      <p class="lead" data-reveal>Un doute ? Nous pouvons affiner ce comparatif ensemble après un échange.</p>
+    </div>
+  </section>
+
   <section class="section" id="methode">
     <div class="container">
       <div class="sec-head">
@@ -726,7 +766,13 @@ textarea.input { min-height: 150px; resize: vertical; }
 <footer class="footer">
   <div class="container foot-row">
     <span>© <span id="year">2026</span> Clément</span>
-    <a href="#top">Haut de page ↑</a>
+    <nav class="foot-links" aria-label="Liens de pied de page">
+      <a href="a-propos.html">À propos</a>
+      <a href="#choisir">Comparatif</a>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="politique-confidentialite.html">Confidentialité</a>
+      <a href="#top">Haut de page ↑</a>
+    </nav>
   </div>
   <div class="container">
     <p class="foot-stats">Je compte les visites de ce site avec GoatCounter, sans cookie&nbsp;: site d'origine, navigateur, langue et pays. Votre adresse IP n'est pas enregistrée. <button type="button" id="stats-toggle" hidden></button></p>
