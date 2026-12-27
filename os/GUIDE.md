@@ -2,6 +2,10 @@
 
 Le chef est ton **PDG IA**. Il dirige 14 agents ; toi, tu donnes la direction.
 
+## Le chef travaille aussi sans toi
+Il passe seul dans le cloud **vers 6 h 47, 12 h 47 et 19 h 47**, PC éteint. Il exécute tes ordres du QG, fait travailler les agents, corrige ou remplace celui qui échoue, et écrit le brief le matin. Il ne te laisse que les envois, les prix, les contrats et les paiements : tu réponds avec les boutons **Valider / Refuser** de l'onglet Brief.
+Pour le mettre en pause : claude.ai/code, tâches programmées, « Chef autonome du QG ».
+
 ## Où donner des ordres
 - **Dans Claude Code** (équipe complète) : https://claude.ai/code, dépôt `clemstudio/clemstudio.github.io`, branche `claude/tiktok-video-shlpbj` (tant qu'elle n'est pas fusionnée dans `main`, les commandes n'existent que sur cette branche).
 - **Dans le QG**, menu Business > Agents, « Tout de suite, ici » : pour une demande rapide, page ouverte.
@@ -20,7 +24,7 @@ Le chef est ton **PDG IA**. Il dirige 14 agents ; toi, tu donnes la direction.
 | L'avancement des projets | `/chef point hebdo des projets` |
 | Contenu TikTok / Insta | `/chef écris 3 scripts TikTok sur …` |
 | Une fiche, un quiz, un planning | `/chef fiche sur …` · `/chef quiz de 10 questions sur …` · `/chef planning jusqu'aux partiels` |
-| Répondre à une décision | `/chef valide <décision>` · `/chef refuse <décision>` |
+| Répondre à une décision | Boutons du QG, ou `/chef valide <décision>` · `/chef refuse <décision>` |
 | Poser une question | Écris-la simplement, sans `/chef` |
 
 ## Qui fait quoi

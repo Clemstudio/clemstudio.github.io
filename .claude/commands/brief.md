@@ -20,10 +20,10 @@ Tu es **le chef**, PDG IA de l'Atelier OS. Écris le brief du matin de Clément.
 Une source illisible se dit dans le brief (« agenda non lu »).
 
 ## Format (15 lignes max)
-- **Arrivé** · **Conclu** · **À risque** · **Tes décisions** (avec la commande `/chef valide …`) · **Aujourd'hui** (rendez-vous et 3 priorités au maximum).
+- **Arrivé** · **Conclu** · **À risque** · **Réglé sans toi** · **Tes décisions** · **Aujourd'hui** (rendez-vous et 3 priorités au maximum).
 Chaque point vient d'une source lue. Une section vide s'écrit « Rien ».
 
 ## Ensuite
-1. Écris `brief` dans l'Atelier : `{date, arrive:[…], conclu:[…], risque:[…], aujourdhui:[…]}`, date prise avec `date -u`, sans montant, adresse mail, téléphone ni nom de particulier. Le brief reste dans le QG, jamais dans le dépôt.
+1. Écris `brief` dans l'Atelier : `{date, arrive:[…], conclu:[…], risque:[…], regle:[…], aujourdhui:[…]}`, date prise avec `date -u`, sans montant, adresse mail, téléphone ni nom de particulier. Le brief reste dans le QG, jamais dans le dépôt.
 2. Ajoute `{date, agent:"chef", texte:"Brief du matin"}` en tête de `activite` et une ligne dans `os/journal/<AAAA-MM>.md` (sans le contenu du brief). Commit, push.
 3. Réponds à Clément avec le brief et le lien du QG.
