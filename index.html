@@ -228,6 +228,9 @@ button, input, textarea { font: inherit; color: inherit; }
   border: 1px dashed rgba(255,255,255,.18); border-radius: var(--r-lg);
 }
 
+.featured { padding-top: 0; }
+.featured-project { padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); }
+
 /* Services */
 .services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
 .service {
@@ -292,6 +295,15 @@ body:has(.tarifs[open]) { overflow: hidden; }
 .step .num { display: block; margin-bottom: 14px; font-family: var(--mono); font-size: .8125rem; color: var(--accent); }
 .step h3 { font-size: 1.375rem; font-weight: 600; letter-spacing: -.02em; margin-bottom: 8px; }
 .step p { color: var(--muted); font-size: 1rem; line-height: 1.55; }
+
+.faq { display: grid; gap: 12px; max-width: 800px; }
+.faq details { padding: 0 24px; border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); }
+.faq details[open] { border-color: var(--line-2); }
+.faq summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 0; cursor: pointer; font-weight: 500; list-style: none; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; color: var(--accent); font-family: var(--mono); font-size: 1.25rem; }
+.faq details[open] summary::after { content: "−"; }
+.faq details p { padding: 0 0 20px; color: var(--muted); }
 
 /* Contact */
 .contact-grid { display: grid; grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
@@ -420,6 +432,7 @@ textarea.input { min-height: 150px; resize: vertical; }
       <a href="#projets">Projets</a>
       <a href="#services">Services</a>
       <a href="#methode">Méthode</a>
+      <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </nav>
     <a href="#contact" class="btn btn-sm">Me contacter</a>
@@ -429,6 +442,7 @@ textarea.input { min-height: 150px; resize: vertical; }
     <a href="#projets">Projets</a>
     <a href="#services">Services</a>
     <a href="#methode">Méthode</a>
+    <a href="#faq">FAQ</a>
     <a href="#contact">Contact</a>
     <a href="#contact" class="btn btn-primary">Me parler de votre projet</a>
   </nav>
@@ -445,7 +459,7 @@ textarea.input { min-height: 150px; resize: vertical; }
         <div class="fade" style="--d:.35s">
           <p class="lead">Moi, c'est <b>Clément</b>. Je conçois des sites rapides, des outils web sur mesure et des espaces Notion pour les indépendants et les petites entreprises.</p>
           <div class="actions">
-            <a href="#projets" class="btn btn-primary">Voir les projets <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#mandaclair" class="btn btn-primary">Découvrir Mandaclair <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a href="#contact" class="btn btn-ghost">Parlons de votre projet</a>
           </div>
         </div>
@@ -460,8 +474,33 @@ textarea.input { min-height: 150px; resize: vertical; }
       <div class="stage-wrap fade" style="--d:.6s" aria-hidden="true">
         <div class="stage" id="stage">
           <div class="win win-back"><div class="win-bar"><i></i><i></i><i></i><span>Locked In</span></div><img src="assets/locked.webp" width="1280" height="800" alt="" decoding="async"></div>
-          <div class="win win-main"><div class="win-bar"><i></i><i></i><i></i><span>Mon QG</span></div><img src="assets/qg.webp" width="1280" height="800" alt="" fetchpriority="high"></div>
-          <div class="phone"><img src="assets/frigo-mobile.webp" width="780" height="1560" alt="" decoding="async"></div>
+          <div class="win win-main"><div class="win-bar"><i></i><i></i><i></i><span>Mandaclair</span></div><img src="assets/mandaclair.webp" width="1280" height="800" alt="" fetchpriority="high"></div>
+          <div class="phone"><img src="assets/mandaclair-mobile.webp" width="780" height="1560" alt="" decoding="async"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section featured" id="mandaclair" aria-labelledby="mandaclair-title">
+    <div class="container">
+      <div class="project featured-project">
+        <div class="project-media" style="--tint: rgba(18,140,104,.42)" data-reveal>
+          <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Mandaclair</span></div><img src="assets/mandaclair.webp" width="1280" height="800" alt="Capture de Mandaclair : relevé de commissions facture par facture" loading="lazy" decoding="async"></div>
+          <div class="phone"><img src="assets/mandaclair-mobile.webp" width="780" height="1560" alt="Mandaclair sur téléphone" loading="lazy" decoding="async"></div>
+        </div>
+        <div class="project-info" data-reveal>
+          <div class="project-meta"><span class="chip">Cas d'usage · Prototype PME</span></div>
+          <h2 class="h3" id="mandaclair-title">Des commissions <em>claires et expliquées.</em></h2>
+          <p class="pitch">Mandaclair aide les agents commerciaux à suivre leurs commissions facture par facture, à partir de l'argent réellement encaissé.</p>
+          <ul class="ticks">
+            <li>Import des factures et règlements en CSV ou Excel</li>
+            <li>Acceptation ou contestation depuis le téléphone</li>
+            <li>Relevé exportable en PDF ou Excel</li>
+          </ul>
+          <div class="actions">
+            <a href="#contact" class="btn btn-primary">Demander une démo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#p-mandaclair" class="btn btn-ghost">Voir la fiche projet</a>
+          </div>
         </div>
       </div>
     </div>
@@ -617,6 +656,35 @@ textarea.input { min-height: 150px; resize: vertical; }
         <li class="step"><span class="num">03</span><h3>On ajuste</h3><p>Vous me faites vos retours, je corrige.</p></li>
         <li class="step"><span class="num">04</span><h3>C'est en ligne</h3><p>Je mets en ligne et je vous montre comment vous en servir.</p></li>
       </ol>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="label" data-reveal>FAQ</p>
+        <div data-reveal>
+          <h2 class="h2" id="faq-title">Les questions <em>fréquentes.</em></h2>
+        </div>
+      </div>
+      <div class="faq" data-reveal>
+        <details open>
+          <summary>Quels sont les délais ?</summary>
+          <p>Je vous donne une estimation précise après avoir compris votre besoin. Le calendrier dépend surtout de l'ampleur du projet.</p>
+        </details>
+        <details>
+          <summary>Combien de révisions sont incluses ?</summary>
+          <p>Les ajustements sont prévus pendant la phase de prototype. Je vous précise le périmètre exact au devis.</p>
+        </details>
+        <details>
+          <summary>Domaine et hébergement sont-ils inclus ?</summary>
+          <p>Le nom de domaine reste à votre nom et à votre charge. Je vous conseille la solution d'hébergement adaptée et vous l'explique avant la mise en ligne.</p>
+        </details>
+        <details>
+          <summary>Puis-je modifier le site après la mise en ligne ?</summary>
+          <p>Oui, selon le projet. Je vous montre comment faire et vous propose un suivi mensuel si vous souhaitez des modifications.</p>
+        </details>
+      </div>
     </div>
   </section>
 
