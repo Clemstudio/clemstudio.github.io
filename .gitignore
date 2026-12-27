@@ -1,0 +1,8 @@
+# Dépôt public : les données de travail privées restent en local, dans le QG ou dans Notion.
+os/prospects/*
+os/audits/*
+os/propositions/*
+os/clients/*
+os/cours/*
+os/data/
+!os/**/.gitkeep
