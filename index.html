@@ -774,7 +774,7 @@ textarea.input { min-height: 150px; resize: vertical; }
   // Mesure d'audience (GoatCounter), sans cookie.
   // On n'envoie que le domaine du site d'origine, jamais les paramètres de l'adresse (ref, utm…) :
   // c'est ce que recommande la CNIL pour se passer d'un bandeau de consentement.
-  const STATS_URL = 'https://clemstudio.goatcounter.com/count';
+  const STATS_URL = 'https://clemstudio07.goatcounter.com/count';
   const statsRefused = () => { try { return localStorage.getItem('skipgc') === 't'; } catch { return false; } };
   const countVisit = () => {
     if (location.hostname !== 'clemstudio.github.io' || navigator.webdriver || statsRefused()) return;

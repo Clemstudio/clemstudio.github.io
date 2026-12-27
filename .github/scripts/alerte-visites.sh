@@ -3,7 +3,7 @@
 # Seuls des totaux par site d'origine sont lus et envoyés, rien sur les personnes.
 set -euo pipefail
 
-STATS_URL="${STATS_URL:-https://clemstudio.goatcounter.com}"
+STATS_URL="${STATS_URL:-https://clemstudio07.goatcounter.com}"
 NTFY_URL="${NTFY_URL:-https://ntfy.sh}"
 
 if [[ -z "${GOATCOUNTER_TOKEN:-}" || -z "${NTFY_TOPIC:-}" ]]; then
