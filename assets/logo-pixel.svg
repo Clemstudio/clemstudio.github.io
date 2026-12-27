@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 96" role="img" aria-labelledby="title desc">
+  <title id="title">clem·studio — variante pixel</title>
+  <desc id="desc">Variante pixel du logo clem·studio avec un monogramme C en pixels.</desc>
+  <rect width="300" height="96" rx="24" fill="#0c0c0e"/>
+  <rect x="16" y="16" width="64" height="64" fill="#ff5a36"/>
+  <g fill="#160904" shape-rendering="crispEdges">
+    <rect x="33" y="23" width="30" height="10"/>
+    <rect x="23" y="33" width="10" height="30"/>
+    <rect x="63" y="33" width="10" height="10"/>
+    <rect x="63" y="53" width="10" height="10"/>
+    <rect x="33" y="63" width="30" height="10"/>
+  </g>
+  <text x="96" y="46" font-family="Geist, 'Segoe UI', Arial, sans-serif" font-size="30" letter-spacing="-1.2"><tspan font-weight="600" fill="#f2efe9">clem</tspan><tspan fill="#ff5a36">·</tspan><tspan font-weight="400" fill="#f2efe9">studio</tspan></text>
+  <text x="97" y="67" fill="#a8a49d" font-family="'Geist Mono', 'SFMono-Regular', Consolas, monospace" font-size="8.5" letter-spacing="1.4">SITES · OUTILS SUR MESURE</text>
+</svg>
