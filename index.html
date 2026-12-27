@@ -451,10 +451,10 @@ textarea.input { min-height: 150px; resize: vertical; }
         </div>
         <div class="recent fade" style="--d:.5s">
           <span class="label">Mes projets</span>
-          <a href="#p-qg"><span class="num">01</span>Mon QG<span class="arr" aria-hidden="true">→</span></a>
-          <a href="#p-frigo"><span class="num">02</span>Frigo malin<span class="arr" aria-hidden="true">→</span></a>
-          <a href="#p-locked"><span class="num">03</span>Locked In<span class="arr" aria-hidden="true">→</span></a>
-          <a href="#p-mandaclair"><span class="num">04</span>Mandaclair<span class="arr" aria-hidden="true">→</span></a>
+          <a href="#p-mandaclair"><span class="num">01</span>Mandaclair<span class="arr" aria-hidden="true">→</span></a>
+          <a href="#p-qg"><span class="num">02</span>Mon QG<span class="arr" aria-hidden="true">→</span></a>
+          <a href="#p-frigo"><span class="num">03</span>Frigo malin<span class="arr" aria-hidden="true">→</span></a>
+          <a href="#p-locked"><span class="num">04</span>Locked In<span class="arr" aria-hidden="true">→</span></a>
         </div>
       </div>
       <div class="stage-wrap fade" style="--d:.6s" aria-hidden="true">
@@ -473,17 +473,37 @@ textarea.input { min-height: 150px; resize: vertical; }
         <p class="label" data-reveal>Projets</p>
         <div data-reveal>
           <h2 class="h2">Des outils <em>que j'ai construits.</em></h2>
-          <p class="lead">Les trois premiers servent à mon quotidien, le dernier est destiné aux PME. Les captures montrent des données d'exemple.</p>
+          <p class="lead">Le premier projet est destiné aux PME, les autres servent à mon quotidien. Les captures montrent des données d'exemple.</p>
         </div>
       </div>
 
       <div class="projects">
+        <article class="project" id="p-mandaclair">
+          <div class="project-media" style="--tint: rgba(18,140,104,.42)" data-reveal>
+            <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Mandaclair</span></div><img src="assets/mandaclair.webp" width="1280" height="800" alt="Capture de Mandaclair : le relevé de commissions d'un agent, facture par facture, marqué comme accepté" loading="lazy" decoding="async"></div>
+            <div class="phone"><img src="assets/mandaclair-mobile.webp" width="780" height="1560" alt="Le même relevé sur le téléphone de l'agent" loading="lazy" decoding="async"></div>
+          </div>
+          <div class="project-info" data-reveal>
+            <div class="project-meta"><span class="num">01</span><span class="chip">À la une · Prototype</span></div>
+            <h3 class="h3">Mandaclair</h3>
+            <p class="pitch">Les commissions des agents commerciaux, calculées et expliquées facture par facture.</p>
+            <ul class="ticks">
+              <li>Import des factures et des règlements, en CSV ou Excel</li>
+              <li>Commission calculée sur l'argent réellement encaissé</li>
+              <li>L'agent accepte ou conteste depuis son téléphone</li>
+              <li>Relevé à télécharger en PDF ou Excel</li>
+            </ul>
+            <div class="tags"><span>App web</span><span>PME</span><span>Calcul</span></div>
+            <a class="link" href="#contact">Démo sur demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </article>
+
         <article class="project" id="p-qg">
           <div class="project-media" style="--tint: rgba(124,92,255,.38)" data-reveal>
             <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Mon QG</span></div><img src="assets/qg.webp" width="1280" height="800" alt="Capture de Mon QG : la journée avec l'agenda, le compte à rebours des examens et la séance de révision du jour" loading="lazy" decoding="async"></div>
           </div>
           <div class="project-info" data-reveal>
-            <div class="project-meta"><span class="num">01</span><span class="chip">Projet perso</span></div>
+            <div class="project-meta"><span class="num">02</span><span class="chip">Projet perso</span></div>
             <h3 class="h3">Mon QG</h3>
             <p class="pitch">Un tableau de bord qui réunit toute une vie au même endroit.</p>
             <ul class="ticks">
@@ -503,7 +523,7 @@ textarea.input { min-height: 150px; resize: vertical; }
             <div class="phone"><img src="assets/frigo-mobile.webp" width="780" height="1560" alt="Frigo malin sur téléphone" loading="lazy" decoding="async"></div>
           </div>
           <div class="project-info" data-reveal>
-            <div class="project-meta"><span class="num">02</span><span class="chip">Projet perso</span></div>
+            <div class="project-meta"><span class="num">03</span><span class="chip">Projet perso</span></div>
             <h3 class="h3">Frigo malin</h3>
             <p class="pitch">Une photo du frigo, trois idées de repas.</p>
             <ul class="ticks">
@@ -521,7 +541,7 @@ textarea.input { min-height: 150px; resize: vertical; }
             <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Locked In</span></div><img src="assets/locked.webp" width="1280" height="800" alt="Capture de Locked In : choix d'une tendance TikTok et storyboard du script plan par plan" loading="lazy" decoding="async"></div>
           </div>
           <div class="project-info" data-reveal>
-            <div class="project-meta"><span class="num">03</span><span class="chip">Projet perso</span></div>
+            <div class="project-meta"><span class="num">04</span><span class="chip">Projet perso</span></div>
             <h3 class="h3">Locked In</h3>
             <p class="pitch">Des scripts TikTok prêts à filmer, sans montrer son visage.</p>
             <ul class="ticks">
@@ -530,26 +550,6 @@ textarea.input { min-height: 150px; resize: vertical; }
               <li>Les règles du droit à l'image intégrées</li>
             </ul>
             <div class="tags"><span>IA</span><span>Contenu</span><span>Storyboard</span></div>
-            <a class="link" href="#contact">Démo sur demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-          </div>
-        </article>
-
-        <article class="project" id="p-mandaclair">
-          <div class="project-media" style="--tint: rgba(18,140,104,.42)" data-reveal>
-            <div class="win"><div class="win-bar"><i></i><i></i><i></i><span>Mandaclair</span></div><img src="assets/mandaclair.webp" width="1280" height="800" alt="Capture de Mandaclair : le relevé de commissions d'un agent, facture par facture, marqué comme accepté" loading="lazy" decoding="async"></div>
-            <div class="phone"><img src="assets/mandaclair-mobile.webp" width="780" height="1560" alt="Le même relevé sur le téléphone de l'agent" loading="lazy" decoding="async"></div>
-          </div>
-          <div class="project-info" data-reveal>
-            <div class="project-meta"><span class="num">04</span><span class="chip">Prototype</span></div>
-            <h3 class="h3">Mandaclair</h3>
-            <p class="pitch">Les commissions des agents commerciaux, calculées et expliquées facture par facture.</p>
-            <ul class="ticks">
-              <li>Import des factures et des règlements, en CSV ou Excel</li>
-              <li>Commission calculée sur l'argent réellement encaissé</li>
-              <li>L'agent accepte ou conteste depuis son téléphone</li>
-              <li>Relevé à télécharger en PDF ou Excel</li>
-            </ul>
-            <div class="tags"><span>App web</span><span>PME</span><span>Calcul</span></div>
             <a class="link" href="#contact">Démo sur demande <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           </div>
         </article>
