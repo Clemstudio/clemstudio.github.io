@@ -336,6 +336,9 @@ textarea.input { min-height: 150px; resize: vertical; }
 .foot-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 32px; color: var(--faint); font-size: .875rem; }
 .foot-row a { color: var(--muted); transition: color .2s; }
 .foot-row a:hover { color: var(--text); }
+.foot-stats { margin-top: 16px; max-width: 72ch; color: var(--faint); font-size: .8125rem; }
+.foot-stats button { color: var(--muted); text-decoration: underline; text-underline-offset: 3px; transition: color .2s; }
+.foot-stats button:hover { color: var(--text); }
 
 /* ===== Apparitions ===== */
 .js [data-reveal] { opacity: 0; transform: translateY(28px); transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--rd, 0s); }
@@ -656,6 +659,9 @@ textarea.input { min-height: 150px; resize: vertical; }
     <span>© <span id="year">2026</span> Clément</span>
     <a href="#top">Haut de page ↑</a>
   </div>
+  <div class="container">
+    <p class="foot-stats">Je compte les visites de ce site avec GoatCounter, sans cookie&nbsp;: site d'origine, navigateur, langue et pays. Votre adresse IP n'est pas enregistrée. <button type="button" id="stats-toggle" hidden></button></p>
+  </div>
 </footer>
 
 <dialog class="tarifs" id="tarifs" aria-labelledby="tarifs-title">
@@ -763,6 +769,31 @@ textarea.input { min-height: 150px; resize: vertical; }
   });
 
   $('#year').textContent = new Date().getFullYear();
+
+  // Mesure d'audience (GoatCounter), sans cookie.
+  // On n'envoie que le domaine du site d'origine, jamais les paramètres de l'adresse (ref, utm…) :
+  // c'est ce que recommande la CNIL pour se passer d'un bandeau de consentement.
+  const STATS_URL = 'https://clemstudio.goatcounter.com/count';
+  const statsRefused = () => { try { return localStorage.getItem('skipgc') === 't'; } catch { return false; } };
+  const countVisit = () => {
+    if (location.hostname !== 'clemstudio.github.io' || navigator.webdriver || statsRefused()) return;
+    const data = new URLSearchParams({ p: '/', t: document.title });
+    try {
+      const from = new URL(document.referrer);
+      if (from.host !== location.host) data.set('r', from.protocol + '//' + from.host);
+    } catch { /* origine non transmise par le navigateur */ }
+    navigator.sendBeacon?.(STATS_URL + '?' + data);
+  };
+  if (document.visibilityState === 'visible') countVisit();
+  else document.addEventListener('visibilitychange', countVisit, { once: true });
+
+  const statsToggle = $('#stats-toggle');
+  const showStatsChoice = () => { statsToggle.textContent = statsRefused() ? 'Visites non comptées. Me compter à nouveau' : 'Ne pas me compter'; };
+  statsToggle.addEventListener('click', () => {
+    try { statsRefused() ? localStorage.removeItem('skipgc') : localStorage.setItem('skipgc', 't'); } catch { /* stockage bloqué */ }
+    showStatsChoice();
+  });
+  showStatsChoice(); statsToggle.hidden = false;
 })();
 
   // Tarifs détaillés

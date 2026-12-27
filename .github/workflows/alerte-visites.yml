@@ -1,0 +1,29 @@
+name: Alerte visites
+
+on:
+  schedule:
+    - cron: '12 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: read
+  contents: read
+
+concurrency: alerte-visites
+
+jobs:
+  alerte:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prévenir des nouvelles visites
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GOATCOUNTER_TOKEN: ${{ secrets.GOATCOUNTER_TOKEN }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          NOW=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          SINCE=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/alerte-visites.yml/runs?status=success&per_page=1" --jq '.workflow_runs[0].created_at // ""')
+          export NOW SINCE
+          .github/scripts/alerte-visites.sh
