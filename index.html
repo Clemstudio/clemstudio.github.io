@@ -230,6 +230,14 @@ button, input, textarea { font: inherit; color: inherit; }
 
 .featured { padding-top: 0; }
 .featured-project { padding: clamp(24px, 4vw, 40px); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--bg-2); }
+.demo { margin-top: 32px; padding: clamp(20px, 3vw, 28px); border: 1px solid var(--line); border-radius: var(--r); background: var(--bg); }
+.demo h3 { margin-bottom: 16px; font-size: 1.25rem; }
+.demo-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; list-style: none; }
+.demo-steps li { padding: 16px; border: 1px solid var(--line); border-radius: var(--r-sm); background: var(--bg-2); }
+.demo-steps .num { display: block; margin-bottom: 8px; color: var(--accent); font-family: var(--mono); font-size: .75rem; }
+.demo-steps strong { display: block; margin-bottom: 4px; }
+.demo-steps p { margin: 0; font-size: .9375rem; }
+.demo-note { margin-top: 16px; color: var(--faint); font-size: .8125rem; }
 
 /* Services */
 .services { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
@@ -498,10 +506,20 @@ textarea.input { min-height: 150px; resize: vertical; }
             <li>Relevé exportable en PDF ou Excel</li>
           </ul>
           <div class="actions">
-            <a href="#contact" class="btn btn-primary">Demander une démo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+            <a href="#contact" class="btn btn-primary">Demander une démo Mandaclair <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
             <a href="#p-mandaclair" class="btn btn-ghost">Voir la fiche projet</a>
           </div>
         </div>
+      </div>
+      <div class="demo" data-reveal>
+        <div class="project-meta"><span class="chip">Exemple fictif</span></div>
+        <h3>Comment Mandaclair fonctionne</h3>
+        <ol class="demo-steps">
+          <li><span class="num">01</span><strong>Facture importée</strong><p>1&nbsp;000&nbsp;€ encaissés</p></li>
+          <li><span class="num">02</span><strong>Commission calculée</strong><p>100&nbsp;€ (10&nbsp;%)</p></li>
+          <li><span class="num">03</span><strong>Validation agent</strong><p>Acceptée ou contestée</p></li>
+        </ol>
+        <p class="demo-note">Données fictives, aucune donnée réelle.</p>
       </div>
     </div>
   </section>
@@ -708,6 +726,7 @@ textarea.input { min-height: 150px; resize: vertical; }
             <div class="pills">
               <label class="pill"><input type="radio" name="subject" value="Site vitrine" checked><span>Site vitrine</span></label>
               <label class="pill"><input type="radio" name="subject" value="Outil sur mesure"><span>Outil sur mesure</span></label>
+              <label class="pill"><input type="radio" name="subject" value="Mandaclair"><span>Mandaclair</span></label>
               <label class="pill"><input type="radio" name="subject" value="Espace Notion"><span>Espace Notion</span></label>
               <label class="pill"><input type="radio" name="subject" value="Boutique en ligne"><span>Boutique en ligne</span></label>
               <label class="pill"><input type="radio" name="subject" value="Autre"><span>Autre</span></label>
